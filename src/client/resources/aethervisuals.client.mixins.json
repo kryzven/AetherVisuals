@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.kryzven.aethervisuals.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["AvatarRendererMixin", "CapeLayerMixin", "SkyRendererMixin", "GameRendererMixin", "ItemInHandRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

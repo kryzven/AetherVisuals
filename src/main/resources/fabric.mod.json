@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "aethervisuals",
+  "version": "${version}",
+  "name": "AetherVisuals",
+  "description": "Wings, capes, auras, cosmetics, sky effects, titles and a movable HUD. Purely cosmetic.",
+  "authors": ["kryzven"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/aethervisuals/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.kryzven.aethervisuals.AetherVisuals"],
+    "client": ["dev.kryzven.aethervisuals.client.AetherClient"]
+  },
+  "mixins": [{ "config": "aethervisuals.client.mixins.json", "environment": "client" }],
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
+}
