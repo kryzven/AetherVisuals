@@ -22,3 +22,22 @@ processResources {
 tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
 tasks.register('printCp') { doLast { println 'CP=' + sourceSets.client.compileClasspath.asPath } }
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'aethervisuals-test'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+sourceSets.gametest {
+    compileClasspath += sourceSets.client.compileClasspath + sourceSets.client.output
+    runtimeClasspath += sourceSets.client.runtimeClasspath + sourceSets.client.output
+}
+// optional mods for the compatibility run: -PcompatMods=sodium:<versionId>,iris:<versionId>
+repositories { maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } } }
+dependencies {
+    ((project.findProperty('compatMods') ?: '') as String).split(',').findAll { it }.each { modLocalRuntime "maven.modrinth:${it}" }
+}
