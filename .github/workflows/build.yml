@@ -31,12 +31,17 @@ jobs:
           grep -q 'Done (' server.log
       - name: Client test with Sodium and Iris
         continue-on-error: true
+        timeout-minutes: 8
         run: |
           ids=$(for m in sodium iris; do
             id=$(curl -s "https://api.modrinth.com/v2/project/$m/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%221.21.11%22%5D" | jq -r '.[0].id'); echo -n "$m:$id,"; done)
           echo "COMPAT $ids"
-          xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest -PcompatMods=$ids --stacktrace
-          mkdir -p /tmp/out/compat && cp build/run/clientGameTest/screenshots/*.png /tmp/out/compat/
+          mkdir -p /tmp/out/compat
+          echo "$ids" > /tmp/out/compat/versions.txt
+          rc=0
+          timeout 360 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest -PcompatMods=$ids --stacktrace > /tmp/out/compat/log.txt 2>&1 || rc=$?
+          echo "exit $rc" >> /tmp/out/compat/versions.txt
+          cp build/run/clientGameTest/screenshots/*.png /tmp/out/compat/ || true
       - name: Publish results
         if: always()
         run: |
