@@ -108,6 +108,19 @@ public class AetherTest implements FabricClientGameTest {
                 l.auraColor = 0xAA55FF;
             });
             context.takeScreenshot("05-crystal");
+            look(context, l -> {
+                l.wings = false;
+                l.aura = false;
+                l.backDeco = false;
+                l.capeStyle = Look.CapeStyle.STARS;
+                l.capeColor = 0x3B3F9E;
+                l.capePattern = Look.CapePattern.RUNES;
+            });
+            context.getInput().holdKey(options -> options.keyUp);
+            context.waitTicks(30);
+            context.takeScreenshot("05b-cape-walking");
+            context.getInput().releaseKey(options -> options.keyUp);
+            look(context, l -> l.wings = l.aura = true);
 
             world.getServer().runCommand("effect give @p minecraft:speed 60 1");
             world.getServer().runCommand("effect give @p minecraft:fire_resistance 60");
@@ -143,6 +156,12 @@ public class AetherTest implements FabricClientGameTest {
             context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
             context.waitTicks(10);
             context.takeScreenshot("10-night-sky");
+            context.runOnClient(mc -> {
+                mc.player.setYRot(180);
+                mc.player.setXRot(-25);
+            });
+            context.waitTicks(30);
+            context.takeScreenshot("10b-aurora-north");
             world.getServer().runCommand("time set 12800");
             context.runOnClient(mc -> {
                 mc.player.setXRot(-5);

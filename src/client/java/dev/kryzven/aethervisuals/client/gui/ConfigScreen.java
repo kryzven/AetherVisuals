@@ -27,9 +27,9 @@ public class ConfigScreen extends Screen {
 
     private static Category category = Category.WINGS;
     private static int scroll;
-    private float previewYaw = 25;
+    private float previewYaw = 155;
     private boolean turning;
-    private int left, top, listWidth, previewLeft, panelRight, panelBottom;
+    private int left, top, listWidth, previewLeft, panelRight, panelBottom, hidden;
 
     public ConfigScreen() {
         super(Component.literal("AetherVisuals"));
@@ -128,6 +128,7 @@ public class ConfigScreen extends Screen {
 
         int visible = Math.max(1, (panelHeight - 46) / 20);
         scroll = Math.clamp(scroll, 0, Math.max(0, rows.size() - visible));
+        hidden = rows.size() - visible - scroll;
         for (int i = 0; i < visible && i + scroll < rows.size(); i++) addRenderableWidget(rows.get(i + scroll).apply(top + 20 + i * 20));
 
         int bw = (listWidth - 4) / 2;
@@ -214,6 +215,9 @@ public class ConfigScreen extends Screen {
         g.fillGradient(left + 2, top + 16, panelRight - 2, top + 18, 0xFF8B6CFF, 0xFF4F8CFF);
         g.drawString(font, "✦ AetherVisuals", left + 8, top + 5, 0xFFB9A6FF);
         super.render(g, mouseX, mouseY, partialTick);
+        int arrowX = left + 84 + 4 + listWidth + 2;
+        if (scroll > 0) g.drawString(font, "▲", arrowX, top + 24, 0xFFB9A6FF);
+        if (hidden > 0) g.drawString(font, "▼", arrowX, panelBottom - 36, 0xFFB9A6FF);
         if (previewLeft > 0) preview(g, partialTick);
     }
 

@@ -40,7 +40,8 @@ public final class StatusEffects {
         durations.clear();
         durations.putAll(now);
 
-        if (p.isInvisible() || p.isSpectator()) {
+        // the effect can arrive a tick before the invisible flag, so check both
+        if (p.isInvisible() || p.hasEffect(MobEffects.INVISIBILITY) || p.isSpectator()) {
             ringAge = -1;
             return;
         }
