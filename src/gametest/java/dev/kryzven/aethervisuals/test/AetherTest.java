@@ -129,7 +129,7 @@ public class AetherTest implements FabricClientGameTest {
             context.takeScreenshot("06-effects-hud");
 
             world.getServer().runCommand("effect give @p minecraft:invisibility 60");
-            context.waitTicks(10);
+            context.waitTicks(80);
             context.takeScreenshot("07-invisible");
             world.getServer().runCommand("effect clear @p");
 
